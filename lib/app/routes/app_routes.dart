@@ -7,6 +7,7 @@ abstract final class AppRoutes {
   static const String signUp = '/sign-up';
   static const String forgotPassword = '/forgot-password';
   static const String accountStatus = '/account-status';
+  static const String parentHome = '/parent';
   static const String studentHome = '/student';
   static const String driverHome = '/driver';
   static const String driverRoute = '/driver/route';

@@ -21,6 +21,15 @@ class MockAuthRepository implements AuthRepository {
     phone: '+1 (555) 234-5678',
   );
 
+  static const UserModel parentDemo = UserModel(
+    id: 'usr_parent_01',
+    name: 'Jamie Rivera',
+    email: 'jamie.parent@campusride.edu',
+    role: UserRole.parent,
+    identifier: 'PAR-2026-001',
+    phone: '+1 (555) 234-5600',
+  );
+
   static const UserModel driverDemo = UserModel(
     id: 'usr_driver_01',
     name: 'Marcus Vance',
@@ -79,6 +88,7 @@ class MockAuthRepository implements AuthRepository {
   @override
   List<UserModel> get demoUsers => const [
     studentDemo,
+    parentDemo,
     driverDemo,
     adminDemo,
     pendingDemo,
@@ -151,6 +161,7 @@ class MockAuthRepository implements AuthRepository {
     await Future.delayed(AppDurations.fast);
     final user = switch (role) {
       UserRole.student => studentDemo,
+      UserRole.parent => parentDemo,
       UserRole.driver => driverDemo,
       UserRole.admin => adminDemo,
     };

@@ -1,3 +1,5 @@
+import 'package:campusride/data/repositories/demo_transport_store.dart';
+import 'package:campusride/data/repositories/mock_auth_repository.dart';
 import 'package:campusride/data/models/account_status.dart';
 import 'package:campusride/data/models/bus_model.dart';
 import 'package:campusride/data/models/driver_issue_model.dart';
@@ -11,6 +13,7 @@ import 'package:campusride/data/repositories/admin_repository.dart';
 /// In-memory administrative mock repository supporting deterministic CRUD operations
 /// on users, fleet assets, route topologies, stop sequences, and dispatcher assignments.
 class MockAdminRepository implements AdminRepository {
+  static final shared = MockAdminRepository();
   MockAdminRepository() {
     _initData();
   }
@@ -25,6 +28,8 @@ class MockAdminRepository implements AdminRepository {
   void _initData() {
     // 1. Initial Mock Users
     _users.addAll([
+      MockAuthRepository.parentDemo,
+      DemoTransportStore.instance.links[1].student,
       const UserModel(
         id: 'usr_admin_01',
         name: 'Dr. Clara Chen',
@@ -46,7 +51,7 @@ class MockAdminRepository implements AdminRepository {
         phone: '(555) 019-2832',
       ),
       const UserModel(
-        id: 'usr_drv_01',
+        id: 'usr_driver_01',
         name: 'Marcus Vance',
         email: 'marcus.driver@campusride.edu',
         role: UserRole.driver,
@@ -76,7 +81,7 @@ class MockAdminRepository implements AdminRepository {
         phone: '(555) 014-9989',
       ),
       const UserModel(
-        id: 'usr_stu_01',
+        id: 'usr_student_01',
         name: 'Alex Rivera',
         email: 'alex.student@campusride.edu',
         role: UserRole.student,
@@ -494,7 +499,9 @@ class MockAdminRepository implements AdminRepository {
   // ── Buses CRUD ─────────────────────────────────────────────────────────────
   @override
   Future<List<BusModel>> getBuses() async {
-    return List<BusModel>.from(_buses);
+    final canonical = await DemoTransportStore.instance.driver
+        .getAssignedVehicle();
+    return _buses.map((b) => b.id == canonical.id ? canonical : b).toList();
   }
 
   @override
@@ -514,6 +521,7 @@ class MockAdminRepository implements AdminRepository {
     final idx = _buses.indexWhere((b) => b.id == bus.id);
     if (idx != -1) {
       _buses[idx] = bus;
+      DemoTransportStore.instance.driver.updateSharedVehicle(bus);
       logActivity('Updated specifications for ${bus.busNumber}');
       return bus;
     }
@@ -526,6 +534,7 @@ class MockAdminRepository implements AdminRepository {
     if (idx != -1) {
       final updated = _buses[idx].copyWith(status: status);
       _buses[idx] = updated;
+      DemoTransportStore.instance.driver.updateSharedVehicle(updated);
       logActivity('${updated.busNumber} status updated to "${status.label}"');
       return updated;
     }
@@ -546,7 +555,9 @@ class MockAdminRepository implements AdminRepository {
   // ── Routes & Stops CRUD ───────────────────────────────────────────────────
   @override
   Future<List<RouteModel>> getRoutes() async {
-    return List<RouteModel>.from(_routes);
+    final canonical = await DemoTransportStore.instance.driver
+        .getAssignedRoute();
+    return _routes.map((r) => r.id == canonical.id ? canonical : r).toList();
   }
 
   @override
@@ -566,6 +577,7 @@ class MockAdminRepository implements AdminRepository {
     final idx = _routes.indexWhere((r) => r.id == route.id);
     if (idx != -1) {
       _routes[idx] = route;
+      DemoTransportStore.instance.driver.updateSharedRoute(route);
       logActivity('Updated route topology for ${route.name}');
       return route;
     }
@@ -598,6 +610,7 @@ class MockAdminRepository implements AdminRepository {
       newStops.add(newStop);
       final updatedRoute = route.copyWith(stops: newStops);
       _routes[routeIdx] = updatedRoute;
+      DemoTransportStore.instance.driver.updateSharedRoute(updatedRoute);
       logActivity('Added stop "${stop.name}" to ${route.name}');
       return updatedRoute;
     }
@@ -615,6 +628,7 @@ class MockAdminRepository implements AdminRepository {
         newStops[stopIdx] = stop;
         final updatedRoute = route.copyWith(stops: newStops);
         _routes[routeIdx] = updatedRoute;
+        DemoTransportStore.instance.driver.updateSharedRoute(updatedRoute);
         logActivity('Updated stop details for "${stop.name}"');
         return updatedRoute;
       }
@@ -634,6 +648,7 @@ class MockAdminRepository implements AdminRepository {
       });
       final updatedRoute = route.copyWith(stops: reindexed);
       _routes[routeIdx] = updatedRoute;
+      DemoTransportStore.instance.driver.updateSharedRoute(updatedRoute);
       logActivity('Removed stop from ${route.name}');
       return updatedRoute;
     }
@@ -660,6 +675,7 @@ class MockAdminRepository implements AdminRepository {
       });
       final updatedRoute = route.copyWith(stops: reindexed);
       _routes[routeIdx] = updatedRoute;
+      DemoTransportStore.instance.driver.updateSharedRoute(updatedRoute);
       logActivity('Reordered stops along ${route.name}');
       return updatedRoute;
     }
@@ -726,7 +742,11 @@ class MockAdminRepository implements AdminRepository {
   // ── Fleet & Activity ──────────────────────────────────────────────────────
   @override
   Future<List<DriverTripModel>> getActiveTrips() async {
-    return List<DriverTripModel>.from(_trips);
+    final canonical = await DemoTransportStore.instance.driver.getActiveTrip();
+    return [
+      canonical,
+      ..._trips.where((t) => t.id != 'trp_drv_01' && t.id != canonical.id),
+    ];
   }
 
   @override

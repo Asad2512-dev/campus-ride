@@ -1,3 +1,8 @@
+import 'package:flutter/material.dart';
+import 'package:campusride/data/models/user_role.dart';
+import 'package:campusride/features/auth/auth_controller.dart';
+import 'package:campusride/features/parent/parent_controller.dart';
+import 'package:campusride/features/parent/parent_shell_page.dart';
 import 'package:get/get.dart';
 import 'package:campusride/app/routes/app_routes.dart';
 import 'package:campusride/features/admin/admin_binding.dart';
@@ -44,6 +49,13 @@ abstract final class AppPages {
 
   static final pages = <GetPage>[
     GetPage(
+      name: AppRoutes.parentHome,
+      page: () => const ParentShellPage(),
+      middlewares: [RoleGuard(UserRole.parent)],
+      binding: BindingsBuilder(() => Get.lazyPut(() => ParentController())),
+    ),
+
+    GetPage(
       name: AppRoutes.splash,
       page: () => const SplashPage(),
       binding: SplashBinding(),
@@ -81,132 +93,154 @@ abstract final class AppPages {
     ),
     GetPage(
       name: AppRoutes.studentHome,
+      middlewares: [RoleGuard(UserRole.student)],
       page: () => const StudentShellPage(),
       binding: StudentBinding(),
       transition: Transition.fadeIn,
     ),
     GetPage(
       name: AppRoutes.routesList,
+      middlewares: [RoleGuard(UserRole.student)],
       page: () => const RouteStopsScreen(),
       binding: StudentBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.busDetails,
+      middlewares: [RoleGuard(UserRole.student)],
       page: () => const BusDetailsScreen(),
       binding: StudentBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.tracking,
+      middlewares: [RoleGuard(UserRole.student)],
       page: () => const LiveTrackingScreen(),
       binding: StudentBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.notifications,
+      middlewares: [RoleGuard(UserRole.student)],
       page: () => const NotificationsScreen(),
       binding: StudentBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.tripStatus,
+      middlewares: [RoleGuard(UserRole.student)],
       page: () => const TripStatusScreen(),
       binding: StudentBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.complaints,
+      middlewares: [RoleGuard(UserRole.student)],
       page: () => const HelpComplaintsScreen(),
       binding: StudentBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.profile,
+      middlewares: [RoleGuard(UserRole.student)],
       page: () => const StudentProfileScreen(),
       binding: StudentBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.driverHome,
+      middlewares: [RoleGuard(UserRole.driver)],
       page: () => const DriverShellPage(),
       binding: DriverBinding(),
       transition: Transition.fadeIn,
     ),
     GetPage(
       name: AppRoutes.driverRoute,
+      middlewares: [RoleGuard(UserRole.driver)],
       page: () => const DriverAssignedRouteScreen(),
       binding: DriverBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.driverReportIssue,
+      middlewares: [RoleGuard(UserRole.driver)],
       page: () => const DriverReportIssueScreen(),
       binding: DriverBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.adminHome,
+      middlewares: [RoleGuard(UserRole.admin)],
       page: () => const AdminShellPage(),
       binding: AdminBinding(),
       transition: Transition.fadeIn,
     ),
     GetPage(
       name: AppRoutes.adminUsers,
+      middlewares: [RoleGuard(UserRole.admin)],
       page: () => const AdminUsersScreen(),
       binding: AdminBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.adminUserForm,
+      middlewares: [RoleGuard(UserRole.admin)],
       page: () => const AdminUserFormPage(),
       binding: AdminBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.adminBuses,
+      middlewares: [RoleGuard(UserRole.admin)],
       page: () => const AdminBusesScreen(),
       binding: AdminBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.adminBusForm,
+      middlewares: [RoleGuard(UserRole.admin)],
       page: () => const AdminBusFormPage(),
       binding: AdminBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.adminBusDetail,
+      middlewares: [RoleGuard(UserRole.admin)],
       page: () => const AdminBusDetailPage(),
       binding: AdminBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.adminRoutes,
+      middlewares: [RoleGuard(UserRole.admin)],
       page: () => const AdminRoutesScreen(),
       binding: AdminBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.adminRouteForm,
+      middlewares: [RoleGuard(UserRole.admin)],
       page: () => const AdminRouteFormPage(),
       binding: AdminBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.adminRouteStops,
+      middlewares: [RoleGuard(UserRole.admin)],
       page: () => const AdminRouteStopsPage(),
       binding: AdminBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.adminAssignments,
+      middlewares: [RoleGuard(UserRole.admin)],
       page: () => const AdminAssignmentsScreen(),
       binding: AdminBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRoutes.adminFleet,
+      middlewares: [RoleGuard(UserRole.admin)],
       page: () => const AdminLiveFleetScreen(),
       binding: AdminBinding(),
       transition: Transition.rightToLeft,
@@ -218,4 +252,17 @@ abstract final class AppPages {
       transition: Transition.fadeIn,
     ),
   ];
+}
+
+/// Navigation protection for this mock-auth prototype. Production requires server authorization.
+class RoleGuard extends GetMiddleware {
+  RoleGuard(this.role);
+  final UserRole role;
+  @override
+  RouteSettings? redirect(String? route) {
+    final user = Get.find<AuthController>().currentUser.value;
+    return user != null && user.isActive && user.role == role
+        ? null
+        : const RouteSettings(name: AppRoutes.welcome);
+  }
 }

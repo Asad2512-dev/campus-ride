@@ -155,6 +155,7 @@ class AuthController extends GetxController {
 
     final destination = switch (user.role) {
       UserRole.student => AppRoutes.studentHome,
+      UserRole.parent => AppRoutes.parentHome,
       UserRole.driver => AppRoutes.driverHome,
       UserRole.admin => AppRoutes.adminHome,
     };

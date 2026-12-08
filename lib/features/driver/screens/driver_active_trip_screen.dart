@@ -1,3 +1,4 @@
+import 'package:campusride/features/driver/screens/driver_attendance_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:campusride/core/constants/app_colors.dart';
@@ -85,6 +86,7 @@ class DriverActiveTripScreen extends GetView<DriverController> {
 
               // 6. Primary State Machine Transition Action
               _buildTripStateAction(trip),
+              const SizedBox(height: 16),
 
               const SizedBox(height: AppDimensions.spacingXl),
               const Divider(color: AppColors.divider),
@@ -100,6 +102,7 @@ class DriverActiveTripScreen extends GetView<DriverController> {
               ),
 
               if (route != null) _buildStopProgressionList(route.stops, trip),
+              const DriverAttendancePanel(),
 
               const SizedBox(height: AppDimensions.spacing3xl),
             ],

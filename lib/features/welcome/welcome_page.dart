@@ -112,6 +112,14 @@ class WelcomePage extends GetView<WelcomeController> {
                     ),
                     const SizedBox(height: AppDimensions.spacingSm),
                     _RoleCard(
+                      role: UserRole.parent,
+                      isSelected: controller.selectedRole == UserRole.parent,
+                      subtitle: UserRole.parent.description,
+                      badgeText: 'Guardian',
+                      onTap: () => controller.selectRole(UserRole.parent),
+                    ),
+                    const SizedBox(height: AppDimensions.spacingSm),
+                    _RoleCard(
                       role: UserRole.driver,
                       isSelected: controller.selectedRole == UserRole.driver,
                       subtitle:

@@ -8,13 +8,14 @@ import 'package:campusride/data/models/driver_trip_model.dart';
 import 'package:campusride/data/models/route_model.dart';
 import 'package:campusride/data/models/user_model.dart';
 import 'package:campusride/data/repositories/driver_repository.dart';
-import 'package:campusride/data/repositories/mock_driver_repository.dart';
+import 'package:campusride/data/repositories/demo_transport_store.dart';
+import 'package:campusride/data/models/notification_model.dart';
 import 'package:campusride/features/auth/auth_controller.dart';
 
 /// Central state management for the entire Driver experience.
 class DriverController extends GetxController {
   DriverController({DriverRepository? repository})
-    : _repository = repository ?? MockDriverRepository();
+    : _repository = repository ?? DemoTransportStore.instance.driver;
 
   final DriverRepository _repository;
   final AuthController authController = Get.find<AuthController>();
@@ -109,6 +110,11 @@ class DriverController extends GetxController {
       isTripActionLoading.value = true;
       final updated = await _repository.startTrip(trip.id);
       activeTrip.value = updated;
+      DemoTransportStore.instance.tripNotice(
+        'Trip started',
+        'Bus #04 has started its assigned trip.',
+        NotificationCategory.announcement,
+      );
       elapsedMinutes.value = 1;
       isEndingTripConfirm.value = false;
 
@@ -142,6 +148,11 @@ class DriverController extends GetxController {
       isTripActionLoading.value = true;
       final completed = await _repository.endTrip(trip.id);
       activeTrip.value = completed;
+      DemoTransportStore.instance.tripNotice(
+        'Trip completed',
+        'Assigned shuttle run has ended. Check recorded attendance.',
+        NotificationCategory.announcement,
+      );
       isEndingTripConfirm.value = false;
 
       // Refresh history list
@@ -183,6 +194,11 @@ class DriverController extends GetxController {
 
     final updated = await _repository.advanceStop(trip.id);
     activeTrip.value = updated;
+    DemoTransportStore.instance.tripNotice(
+      'Bus approaching pickup stop',
+      'Bus #04 is approaching the next route stop (demo).',
+      NotificationCategory.arrival,
+    );
   }
 
   // ── Issue Reporting ────────────────────────────────────────────────────────
@@ -206,6 +222,13 @@ class DriverController extends GetxController {
         location: location,
       );
 
+      DemoTransportStore.instance.tripNotice(
+        category.contains('Route')
+            ? 'Route change'
+            : 'Emergency or incident update',
+        '$title: $description',
+        NotificationCategory.serviceAlert,
+      );
       issueReports.insert(0, report);
       lastSubmittedIssueId.value = report.id;
       issueSuccess.value = true;

@@ -1,9 +1,10 @@
+import 'package:campusride/data/repositories/mock_auth_repository.dart';
+import 'package:campusride/data/repositories/demo_transport_store.dart';
 import 'package:campusride/core/constants/app_durations.dart';
 import 'package:campusride/data/models/bus_model.dart';
 import 'package:campusride/data/models/complaint_model.dart';
 import 'package:campusride/data/models/notification_model.dart';
 import 'package:campusride/data/models/route_model.dart';
-import 'package:campusride/data/models/stop_model.dart';
 import 'package:campusride/data/models/trip_model.dart';
 import 'package:campusride/data/models/user_model.dart';
 import 'package:campusride/data/repositories/student_repository.dart';
@@ -14,117 +15,11 @@ class MockStudentRepository implements StudentRepository {
     _initializeData();
   }
 
-  late BusModel _assignedBus;
-  late RouteModel _assignedRoute;
   final List<NotificationModel> _notifications = [];
   final List<TripModel> _trips = [];
   final List<ComplaintModel> _complaints = [];
 
   void _initializeData() {
-    _assignedBus = const BusModel(
-      id: 'bus_04',
-      busNumber: 'Bus #04',
-      plateNumber: 'CP-SH-404',
-      capacityTotal: 36,
-      capacityOccupied: 18,
-      assignedRouteId: 'rt_blue_01',
-      assignedRouteName: 'Blue Line Shuttle',
-      driverName: 'Marcus Vance',
-      status: BusStatus.onRoute,
-      lastUpdatedTime: 'Just now (12s ago)',
-      currentLocationDescription: 'Between North Quad and Student Union',
-      speedKmH: 26.5,
-      fuelLevelPercent: 84,
-      modelYear: '2024 Lion Electric Transit',
-      isAirConditioned: true,
-      isWheelchairAccessible: true,
-    );
-
-    _assignedRoute = const RouteModel(
-      id: 'rt_blue_01',
-      name: 'Blue Line Shuttle',
-      identifier: 'LINE-BL-01',
-      schedule: 'Mon–Fri: 07:30 AM – 10:30 PM • Every 10 min',
-      operatingHours: '07:30 AM – 10:30 PM',
-      description:
-          'Primary trunk route connecting North Residential Quad, Library Plaza, and Main Campus Transit Hub.',
-      activeBusNumber: 'Bus #04',
-      totalDistanceKm: 8.6,
-      estimatedLoopDurationMins: 32,
-      stops: [
-        StopModel(
-          id: 'stp_01',
-          name: 'North Residential Quad',
-          scheduledTime: '08:24 AM',
-          estimatedTime: 'Departed 08:24 AM',
-          status: StopStatus.completed,
-          order: 1,
-          landmark: 'Dorm Tower A Entrance',
-          passengerCount: 14,
-        ),
-        StopModel(
-          id: 'stp_02',
-          name: 'Engineering & Tech Hall',
-          scheduledTime: '08:28 AM',
-          estimatedTime: 'Departed 08:29 AM',
-          status: StopStatus.completed,
-          order: 2,
-          landmark: 'Robotics Wing Bay',
-          passengerCount: 8,
-        ),
-        StopModel(
-          id: 'stp_03',
-          name: 'University Library Plaza',
-          scheduledTime: '08:33 AM',
-          estimatedTime: 'Arriving in 3 min',
-          status: StopStatus.current,
-          order: 3,
-          landmark: 'Central Clocktower Steps',
-          passengerCount: 12,
-        ),
-        StopModel(
-          id: 'stp_04',
-          name: 'Student Union Hub',
-          scheduledTime: '08:38 AM',
-          estimatedTime: '08:38 AM (On Time)',
-          status: StopStatus.upcoming,
-          order: 4,
-          landmark: 'Bay 2 Main Shelter',
-          passengerCount: 16,
-        ),
-        StopModel(
-          id: 'stp_05',
-          name: 'Science & Medical Complex',
-          scheduledTime: '08:44 AM',
-          estimatedTime: '08:44 AM (On Time)',
-          status: StopStatus.upcoming,
-          order: 5,
-          landmark: 'Research Pavilion East',
-          passengerCount: 5,
-        ),
-        StopModel(
-          id: 'stp_06',
-          name: 'Athletics & Recreation Center',
-          scheduledTime: '08:50 AM',
-          estimatedTime: '08:50 AM (On Time)',
-          status: StopStatus.upcoming,
-          order: 6,
-          landmark: 'Fieldhouse North Gate',
-          passengerCount: 7,
-        ),
-        StopModel(
-          id: 'stp_07',
-          name: 'South Campus Loop Terminal',
-          scheduledTime: '08:56 AM',
-          estimatedTime: '08:56 AM (On Time)',
-          status: StopStatus.upcoming,
-          order: 7,
-          landmark: 'South Commuter Bay',
-          passengerCount: 0,
-        ),
-      ],
-    );
-
     _notifications.addAll([
       const NotificationModel(
         id: 'notif_01',
@@ -242,23 +137,32 @@ class MockStudentRepository implements StudentRepository {
   @override
   Future<BusModel> getAssignedBus() async {
     await Future.delayed(AppDurations.fast);
-    return _assignedBus;
+    return DemoTransportStore.instance.driver.getAssignedVehicle();
   }
 
   @override
   Future<RouteModel> getAssignedRoute() async {
     await Future.delayed(AppDurations.fast);
-    return _assignedRoute;
+    return DemoTransportStore.instance.driver.getAssignedRoute();
   }
 
   @override
   Future<List<NotificationModel>> getNotifications() async {
     await Future.delayed(AppDurations.fast);
-    return List.unmodifiable(_notifications);
+    return List.unmodifiable([
+      ...DemoTransportStore.instance.studentAlerts(
+        MockAuthRepository.studentDemo,
+      ),
+      ..._notifications,
+    ]);
   }
 
   @override
   Future<void> markNotificationAsRead(String id) async {
+    DemoTransportStore.instance.markStudentRead(
+      MockAuthRepository.studentDemo,
+      notificationId: id,
+    );
     final idx = _notifications.indexWhere((n) => n.id == id);
     if (idx != -1) {
       _notifications[idx] = _notifications[idx].copyWith(isRead: true);
@@ -267,6 +171,7 @@ class MockStudentRepository implements StudentRepository {
 
   @override
   Future<void> markAllNotificationsAsRead() async {
+    DemoTransportStore.instance.markStudentRead(MockAuthRepository.studentDemo);
     for (int i = 0; i < _notifications.length; i++) {
       _notifications[i] = _notifications[i].copyWith(isRead: true);
     }

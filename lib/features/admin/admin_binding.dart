@@ -8,7 +8,7 @@ class AdminBinding extends Bindings {
   @override
   void dependencies() {
     if (!Get.isRegistered<AdminRepository>()) {
-      Get.lazyPut<AdminRepository>(() => MockAdminRepository());
+      Get.lazyPut<AdminRepository>(() => MockAdminRepository.shared);
     }
     if (!Get.isRegistered<AdminController>()) {
       Get.lazyPut<AdminController>(

@@ -1,3 +1,4 @@
+import 'package:campusride/features/admin/screens/admin_parent_support_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:campusride/core/constants/app_colors.dart';
@@ -80,6 +81,15 @@ class AdminManagementHubScreen extends GetView<AdminController> {
                 ),
               ),
 
+              _buildHubTile(
+                icon: Icons.support_agent,
+                title: 'Guardian Support Inbox',
+                subtitle:
+                    'Review parent complaints, respond and publish announcements',
+                badgeLabel: 'Support',
+                onTap: () => Get.to(() => const AdminParentSupportPage()),
+              ),
+              const SizedBox(height: AppDimensions.spacingMd),
               // 4. Assignments
               _buildHubTile(
                 icon: Icons.sync_alt_rounded,

@@ -9,7 +9,7 @@ enum ComplaintStatus {
 
   String get label => switch (this) {
     ComplaintStatus.submitted => 'Submitted',
-    ComplaintStatus.inReview => 'In Review',
+    ComplaintStatus.inReview => 'Under Review',
     ComplaintStatus.resolved => 'Resolved',
   };
 

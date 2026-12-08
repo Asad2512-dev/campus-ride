@@ -19,6 +19,11 @@ class MockDriverRepository implements DriverRepository {
   final List<DriverTripModel> _history = [];
   final List<DriverIssueReportModel> _issues = [];
 
+  String _clockNow() {
+    final now = DateTime.now();
+    return '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
+  }
+
   void _initData() {
     _vehicle = const BusModel(
       id: 'bus_04',
@@ -124,7 +129,7 @@ class MockDriverRepository implements DriverRepository {
       ],
     );
 
-    _currentTrip = const DriverTripModel(
+    _currentTrip = DriverTripModel(
       id: 'trp_drv_01',
       tripNumber: 'Trip #04-AM (Run 2)',
       routeId: 'rt_blue_01',
@@ -134,7 +139,7 @@ class MockDriverRepository implements DriverRepository {
       startTimeScheduled: '08:00 AM',
       endTimeScheduled: '08:45 AM',
       status: DriverTripState.notStarted,
-      date: 'Today, Oct 24, 2026',
+      date: DateTime.now().toString().split(' ').first,
       currentStopIndex: 2,
       totalStops: 7,
       passengersBoarded: 18,
@@ -229,6 +234,18 @@ class MockDriverRepository implements DriverRepository {
     ]);
   }
 
+  void updateSharedVehicle(BusModel vehicle) {
+    if (vehicle.id == _vehicle.id) _vehicle = vehicle;
+  }
+
+  void updateSharedRoute(RouteModel route) {
+    if (route.id == _route.id) _route = route;
+  }
+
+  Future<void> setDelayed(bool delayed) async {
+    _currentTrip = _currentTrip.copyWith(isDelayed: delayed);
+  }
+
   @override
   Future<BusModel> getAssignedVehicle() async {
     await Future.delayed(AppDurations.fast);
@@ -265,7 +282,7 @@ class MockDriverRepository implements DriverRepository {
 
     _currentTrip = _currentTrip.copyWith(
       status: DriverTripState.active,
-      startTimeActual: '08:03 AM',
+      startTimeActual: _clockNow(),
       durationMinutes: 1,
     );
     return _currentTrip;
@@ -277,7 +294,7 @@ class MockDriverRepository implements DriverRepository {
 
     _currentTrip = _currentTrip.copyWith(
       status: DriverTripState.completed,
-      endTimeActual: '08:38 AM',
+      endTimeActual: _clockNow(),
       durationMinutes: 35,
     );
 
@@ -293,12 +310,19 @@ class MockDriverRepository implements DriverRepository {
   Future<DriverTripModel> resetTrip(String tripId) async {
     await Future.delayed(AppDurations.fast);
 
-    _currentTrip = _currentTrip.copyWith(
+    _currentTrip = DriverTripModel(
+      id: 'trp_drv_${DateTime.now().microsecondsSinceEpoch}',
+      tripNumber: _currentTrip.tripNumber,
+      routeId: _route.id,
+      routeName: _route.name,
+      busNumber: _vehicle.busNumber,
+      plateNumber: _vehicle.plateNumber,
+      startTimeScheduled: '08:00 AM',
+      endTimeScheduled: '08:45 AM',
       status: DriverTripState.notStarted,
-      currentStopIndex: 0,
-      durationMinutes: 0,
-      startTimeActual: null,
-      endTimeActual: null,
+      date: DateTime.now().toString().split(' ').first,
+      totalStops: _route.stops.length,
+      passengersBoarded: 0,
     );
     return _currentTrip;
   }
