@@ -79,9 +79,9 @@ void main() {
 
     test('fetches assigned route with 7 sequential stops', () async {
       final route = await studentRepo.getAssignedRoute();
-      expect(route.name, 'Blue Line Shuttle');
+      expect(route.name, 'BZU–Cantt Shuttle');
       expect(route.stops.length, 7);
-      expect(route.currentStop?.name, 'University Library Plaza');
+      expect(route.currentStop?.name, 'Gulgasht Colony');
     });
 
     test('fetches notifications with delay and arrival categories', () async {
@@ -129,7 +129,7 @@ void main() {
       expect(find.textContaining('Good morning'), findsOneWidget);
       expect(find.text('All Shuttle Lines Operating Normally'), findsOneWidget);
       expect(find.text('Track Bus #04 Live'), findsOneWidget);
-      expect(find.text('University Library Plaza'), findsWidgets);
+      expect(find.text('Gulgasht Colony'), findsWidgets);
       expect(find.text('Quick Access'), findsOneWidget);
       expect(find.text('Today’s Commute'), findsOneWidget);
     });
@@ -191,11 +191,11 @@ void main() {
 
       // Route & Stops screen assertions
       expect(find.text('Route & Stops'), findsOneWidget);
-      expect(find.text('Blue Line Shuttle'), findsWidgets);
+      expect(find.text('BZU–Cantt Shuttle'), findsWidgets);
       expect(find.text('LINE-BL-01'), findsOneWidget);
       expect(find.text('Sequential Stops'), findsOneWidget);
-      expect(find.text('North Residential Quad'), findsOneWidget);
-      expect(find.text('South Campus Loop Terminal'), findsOneWidget);
+      expect(find.text('BZU Main Gate'), findsOneWidget);
+      expect(find.text('Multan Cantt Railway Station'), findsOneWidget);
     });
 
     testWidgets('Bus Details screen displays specifications and capacity', (
@@ -253,7 +253,7 @@ void main() {
       expect(find.text('Notifications'), findsOneWidget);
       expect(find.text('All'), findsOneWidget);
       expect(find.text('Delays'), findsWidgets);
-      expect(find.text('Blue Line Construction Detour'), findsOneWidget);
+      expect(find.text('BZU–Cantt Construction Detour'), findsOneWidget);
     });
 
     testWidgets('Trip Status screen displays active and scheduled commutes', (
@@ -368,7 +368,7 @@ void main() {
       expect(find.text('Verified Student'), findsOneWidget);
       expect(find.text('Transit Credentials'), findsOneWidget);
       expect(find.text('Preferences & Alerts'), findsOneWidget);
-      expect(find.text('Sign Out / Switch Demo Role'), findsOneWidget);
+      expect(find.text('Sign Out'), findsOneWidget);
     });
   });
 
@@ -381,7 +381,7 @@ void main() {
       expect(bus.plateNumber, 'CP-SH-404');
 
       final route = await driverRepo.getAssignedRoute();
-      expect(route.name, 'Blue Line Shuttle');
+      expect(route.name, 'BZU–Cantt Shuttle');
       expect(route.stops.length, 7);
     });
 
@@ -448,7 +448,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Select Driver Role
-        final operatorCard = find.text('Operator');
+        final operatorCard = find.text('Driver');
         await tester.ensureVisible(operatorCard);
         await tester.tap(operatorCard);
         await tester.pumpAndSettle();
@@ -466,7 +466,7 @@ void main() {
         expect(find.text('DRV-401-B'), findsOneWidget);
         expect(find.text('On Duty'), findsWidgets);
         expect(find.text('Bus #04'), findsWidgets);
-        expect(find.text('Blue Line Shuttle'), findsWidgets);
+        expect(find.text('BZU–Cantt Shuttle'), findsWidgets);
         expect(find.text('Start Assigned Trip (08:00 AM)'), findsOneWidget);
         expect(find.text('Operational Advisories'), findsOneWidget);
         expect(find.text('Quick Tools'), findsOneWidget);
@@ -487,7 +487,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Select Driver Role & Login
-        final operatorCard = find.text('Operator');
+        final operatorCard = find.text('Driver');
         await tester.ensureVisible(operatorCard);
         await tester.tap(operatorCard);
         await tester.pumpAndSettle();
@@ -506,7 +506,7 @@ void main() {
         expect(find.text('Assigned Route'), findsOneWidget);
         expect(find.text('LINE-BL-01'), findsOneWidget);
         expect(find.text('Stops & Planned Arrivals'), findsOneWidget);
-        expect(find.text('University Library Plaza'), findsWidgets);
+        expect(find.text('Gulgasht Colony'), findsWidgets);
 
         final proceedBtn = find.text('Proceed to Active Trip');
         await tester.scrollUntilVisible(proceedBtn, 300);
@@ -527,7 +527,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Select Driver Role & Login
-        final operatorCard = find.text('Operator');
+        final operatorCard = find.text('Driver');
         await tester.ensureVisible(operatorCard);
         await tester.tap(operatorCard);
         await tester.pumpAndSettle();
@@ -606,7 +606,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Select Driver Role & Login
-      final operatorCard = find.text('Operator');
+      final operatorCard = find.text('Driver');
       await tester.ensureVisible(operatorCard);
       await tester.tap(operatorCard);
       await tester.pumpAndSettle();
@@ -641,7 +641,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Select Driver Role & Login
-        final operatorCard = find.text('Operator');
+        final operatorCard = find.text('Driver');
         await tester.ensureVisible(operatorCard);
         await tester.tap(operatorCard);
         await tester.pumpAndSettle();
@@ -666,7 +666,7 @@ void main() {
         await tester.enterText(
           find.widgetWithText(
             TextField,
-            'e.g., Construction blocking north shuttle bay',
+            'e.g., Construction blocking Bosan Road stop',
           ),
           'Transit Lane Blocked By Delivery Van',
         );
@@ -675,7 +675,7 @@ void main() {
             TextField,
             'Describe the obstruction, vehicle defect, or delay in detail for dispatchers...',
           ),
-          'Delivery truck parked across the dedicated shuttle lane near Science Quad.',
+          'Delivery truck parked across the dedicated shuttle lane near Chungi No. 9.',
         );
 
         // Submit report
@@ -767,7 +767,7 @@ void main() {
         // Add stop
         const newStop = StopModel(
           id: 'stp_test_new',
-          name: 'West Campus Pavilion',
+          name: 'Multan Cantt Pavilion',
           scheduledTime: '08:55 AM',
           estimatedTime: 'Scheduled',
           status: StopStatus.upcoming,
@@ -779,7 +779,7 @@ void main() {
 
         // Reorder stops
         final reordered = await adminRepo.reorderStops(blueLine.id, 0, 2);
-        expect(reordered.stops.first.name, isNot('North Residential Quad'));
+        expect(reordered.stops.first.name, isNot('BZU Main Gate'));
 
         // Delete stop
         final withoutStop = await adminRepo.deleteStop(
@@ -854,7 +854,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Select Admin/Dispatcher Role
-        final dispatcherCard = find.text('Dispatcher');
+        final dispatcherCard = find.text('Admin');
         await tester.ensureVisible(dispatcherCard);
         await tester.tap(dispatcherCard);
         await tester.pumpAndSettle();
@@ -898,7 +898,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Login as Admin
-        final dispatcherCard = find.text('Dispatcher');
+        final dispatcherCard = find.text('Admin');
         await tester.ensureVisible(dispatcherCard);
         await tester.tap(dispatcherCard);
         await tester.pumpAndSettle();
@@ -980,7 +980,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Login as Admin
-        final dispatcherCard = find.text('Dispatcher');
+        final dispatcherCard = find.text('Admin');
         await tester.ensureVisible(dispatcherCard);
         await tester.tap(dispatcherCard);
         await tester.pumpAndSettle();
@@ -1037,7 +1037,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Login as Admin
-        final dispatcherCard = find.text('Dispatcher');
+        final dispatcherCard = find.text('Admin');
         await tester.ensureVisible(dispatcherCard);
         await tester.tap(dispatcherCard);
         await tester.pumpAndSettle();
@@ -1058,16 +1058,16 @@ void main() {
 
         // Assert Routes list
         expect(find.text('Routes & Stop Topologies'), findsOneWidget);
-        expect(find.text('Blue Line Shuttle'), findsWidgets);
+        expect(find.text('BZU–Cantt Shuttle'), findsWidgets);
 
-        // Tap Blue Line Shuttle row to open stops sequence
-        await tester.tap(find.text('Blue Line Shuttle').first);
+        // Tap BZU–Cantt Shuttle row to open stops sequence
+        await tester.tap(find.text('BZU–Cantt Shuttle').first);
         await tester.pumpAndSettle();
 
         // Assert Stops Sequence Page
         expect(find.text('Route Stops Sequence'), findsOneWidget);
         expect(find.text('Ordered Stops Timeline'), findsOneWidget);
-        expect(find.text('North Residential Quad'), findsOneWidget);
+        expect(find.text('BZU Main Gate'), findsOneWidget);
 
         // Toggle Add Stop
         await tester.tap(find.byTooltip('Add Stop'));
@@ -1077,8 +1077,8 @@ void main() {
 
         // Enter stop details
         await tester.enterText(
-          find.widgetWithText(TextField, 'e.g., East Quad Library Bay'),
-          'West Campus Recreation Deck',
+          find.widgetWithText(TextField, 'e.g., Gulgasht Colony, Multan'),
+          'Multan Cantt Recreation Deck',
         );
 
         // Tap Insert Stop into Sequence
@@ -1089,7 +1089,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Verify newly inserted stop exists
-        final newStopFinder = find.text('West Campus Recreation Deck');
+        final newStopFinder = find.text('Multan Cantt Recreation Deck');
         await tester.scrollUntilVisible(newStopFinder, 300);
         expect(newStopFinder, findsOneWidget);
       },
@@ -1108,7 +1108,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Login as Admin
-        final dispatcherCard = find.text('Dispatcher');
+        final dispatcherCard = find.text('Admin');
         await tester.ensureVisible(dispatcherCard);
         await tester.tap(dispatcherCard);
         await tester.pumpAndSettle();
@@ -1137,7 +1137,7 @@ void main() {
         await tester.tap(find.text('Bus ➔ Route'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Blue Line Shuttle'), findsWidgets);
+        expect(find.text('BZU–Cantt Shuttle'), findsWidgets);
         expect(find.text('Assign Bus'), findsWidgets);
 
         // Switch to Student ➔ Route tab
@@ -1161,7 +1161,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Login as Admin
-        final dispatcherCard = find.text('Dispatcher');
+        final dispatcherCard = find.text('Admin');
         await tester.ensureVisible(dispatcherCard);
         await tester.tap(dispatcherCard);
         await tester.pumpAndSettle();

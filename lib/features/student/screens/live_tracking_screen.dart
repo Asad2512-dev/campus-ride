@@ -20,7 +20,7 @@ class LiveTrackingScreen extends GetView<StudentController> {
       appBar: AppBar(
         title: const Text('Live Shuttle Tracking'),
         actions: [
-          // Prototype state switcher
+          // State switcher
           PopupMenuButton<TrackingState>(
             icon: const Icon(Icons.tune_rounded),
             tooltip: 'Simulate Tracking States',
@@ -69,7 +69,7 @@ class LiveTrackingScreen extends GetView<StudentController> {
 
           return Column(
             children: [
-              // Notice banner indicating prototype simulation
+              // Notice banner indicating simulation
               _buildDemoNoticeBanner(),
 
               // Stale signal alert if applicable
@@ -80,7 +80,15 @@ class LiveTrackingScreen extends GetView<StudentController> {
               Expanded(
                 child: Stack(
                   children: [
-                    const CampusMapCanvas(),
+                    CampusMapCanvas(
+                      key: ValueKey(controller.recenterTrigger.value),
+                      stopNames:
+                          controller.assignedRoute.value?.stops
+                              .map((s) => s.name)
+                              .toList() ??
+                          const [],
+                      progress: 2 / 6,
+                    ),
 
                     // Floating telemetry badge
                     Positioned(
@@ -118,7 +126,7 @@ class LiveTrackingScreen extends GetView<StudentController> {
                             ),
                             const SizedBox(width: AppDimensions.spacingSm),
                             Text(
-                              'Bus #04 • Blue Line (26 km/h)',
+                              'Bus #04 • Multan (26 km/h)',
                               style: AppTextStyles.labelSmall.copyWith(
                                 fontWeight: FontWeight.w600,
                               ),
@@ -130,7 +138,7 @@ class LiveTrackingScreen extends GetView<StudentController> {
 
                     // Floating Recenter Map Button
                     Positioned(
-                      bottom: AppDimensions.spacingMd,
+                      bottom: AppDimensions.spacing3xl,
                       right: AppDimensions.pagePaddingH,
                       child: FloatingActionButton.small(
                         heroTag: 'recenter_map',
@@ -267,14 +275,14 @@ class LiveTrackingScreen extends GetView<StudentController> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'University Library Plaza',
+                      'Gulgasht Colony',
                       style: AppTextStyles.titleMedium,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Between North Quad & Student Union',
+                      'Gulgasht Colony, Multan',
                       style: AppTextStyles.bodySmall.copyWith(fontSize: 11),
                     ),
                   ],

@@ -26,7 +26,7 @@ class _DriverReportIssueScreenState extends State<DriverReportIssueScreen> {
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
   final _locationController = TextEditingController(
-    text: 'Science Complex Stop',
+    text: 'Chungi No. 9, Multan',
   );
   final _busController = TextEditingController(text: 'Bus 12');
 
@@ -120,7 +120,7 @@ class _DriverReportIssueScreenState extends State<DriverReportIssueScreen> {
                       // Title field
                       AppTextField(
                         label: 'Issue Summary',
-                        hint: 'e.g., Construction blocking north shuttle bay',
+                        hint: 'e.g., Construction blocking Bosan Road stop',
                         controller: _titleController,
                         prefixIcon: Icons.title_rounded,
                         validator: (v) {

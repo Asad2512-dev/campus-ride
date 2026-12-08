@@ -24,11 +24,11 @@ notification delivery or production authentication in this project.
 
 ### Working demo features
 
-- Four role cards, including Parent / Guardian, with role-specific routing.
+- Four compact role buttons, including Parent / Guardian, with role-specific routing.
 - Parent Home, Track, Attendance, Alerts and Profile tabs.
 - Jamie Rivera is linked to Alex Rivera and Maya Rivera through
   `ParentStudent(parentId, studentId, relationship)`. Both are assigned Bus #04,
-  Blue Line Shuttle, driven by Marcus Vance, with individual pickup/drop-off stops.
+  BZU–Cantt Shuttle, driven by Marcus Vance, with individual pickup/drop-off stops.
 - Child-scoped transport, morning journey records, date filtering, pickup and
   drop-off timestamps, absences, unread alerts and mark-as-read.
 - Driver Active Trip includes a student attendance roster with validated
@@ -76,8 +76,9 @@ in the original app remain illustrative seed data.
 
 All identities, initial profiles, map geometry, telemetry, ETA and dispatch
 operations are simulated. ETA is a simple stop-count estimate, only shown for an
-active run with a usable simulated signal. The map is a campus schematic, not a
-geographic navigation map. Profile avatars use initials because no student photo
+active run with a usable simulated signal. Maps use OpenStreetMap tiles centered on Multan. Demo stop positions are
+approximate and route lines join stops directly; they are not road routing or
+turn-by-turn directions. Profile avatars use initials because no student photo
 assets are supplied. Notification preferences are session-local; no push/SMS is
 sent. In-app safety history remains visible regardless of preference.
 
@@ -118,3 +119,25 @@ Eight screenshots captured from the Android emulator are stored in
 tracking, attendance after Driver drop-off, safety notifications, profile,
 complaint submission and the Admin inbox containing that complaint.
 They show simulated data, not a connected backend.
+
+## Maps and Multan demo locations
+
+All student, parent, driver and fleet map views use `flutter_map` with
+OpenStreetMap raster tiles, pan/zoom, stop markers and simulated bus locations.
+No Google Maps SDK, billing account or map API key is required. Google Fonts
+is used only for typography. Internet access is required for basemap tiles.
+
+Shared demo coordinates are in `lib/data/demo/multan_locations.dart`. Seed
+routes include BZU–Cantt, Multan Airport Express and Old Multan Connector.
+New stop names without catalog coordinates remain in the route list but are
+not plotted; add their coordinates to the catalog to display them.
+
+Maps display linked © OpenStreetMap contributors attribution. The public
+tile service uses the application's user agent and flutter_map's default
+caching. Its use must follow the [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
+Demo locations and route distances/timings are illustrative, not official services.
+
+After adding native Flutter plugins, stop the running application and run
+`flutter run` again to rebuild the native host. Hot restart does not install
+new iOS plugin code. The map attribution opens the external browser; when the
+browser is unavailable, it shows a selectable copyright URL inside the app.

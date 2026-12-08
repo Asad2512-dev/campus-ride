@@ -1,3 +1,4 @@
+import 'package:campusride/features/auth/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:campusride/core/constants/app_colors.dart';
@@ -151,7 +152,7 @@ class _HomeTab extends StatelessWidget {
             delegate: SliverChildBuilderDelegate((context, index) {
               final buses = [
                 (
-                  'Route A — Main Campus',
+                  'Route A — BZU, Multan',
                   'Arriving in 3 min',
                   StatusType.success,
                 ),
@@ -537,12 +538,7 @@ class _ProfileTab extends StatelessWidget {
             title: 'Sign Out',
             showDivider: false,
             leading: const Icon(Icons.logout_rounded, color: AppColors.error),
-            onTap: () => Get.find<NavigationTestController>()
-                .simulateMockAction('Sign Out'),
-          ),
-          const SizedBox(height: AppDimensions.spacing3xl),
-          Center(
-            child: Text('CampusRide v1.0.0', style: AppTextStyles.bodySmall),
+            onTap: () => Get.find<AuthController>().signOut(),
           ),
           const SizedBox(height: AppDimensions.spacingXxl),
         ],

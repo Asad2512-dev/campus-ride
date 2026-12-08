@@ -1,3 +1,4 @@
+import 'package:campusride/core/widgets/sign_out_dialog.dart';
 import 'package:get/get.dart';
 import 'package:campusride/app/routes/app_routes.dart';
 import 'package:campusride/data/models/account_status.dart';
@@ -50,7 +51,7 @@ class AuthController extends GetxController {
     errorMessage.value = null;
   }
 
-  /// Direct one-click login for prototype demo roles.
+  /// Direct one-click login for demo roles.
   Future<void> signInWithDemoRole(UserRole role) async {
     try {
       isLoading.value = true;
@@ -133,15 +134,31 @@ class AuthController extends GetxController {
     }
   }
 
-  /// Log out and return to the Welcome screen.
+  bool _signOutPending = false;
+
+  /// Confirm before ending a session, regardless of which screen requested it.
   Future<void> signOut() async {
+    if (_signOutPending || isLoading.value) return;
+    _signOutPending = true;
     try {
+      final confirmed = await Get.dialog<bool>(const SignOutDialog());
+      if (confirmed != true) return;
+
       isLoading.value = true;
+      clearError();
       await _repository.signOut();
       currentUser.value = null;
       Get.offAllNamed(AppRoutes.welcome);
+    } catch (_) {
+      errorMessage.value = 'Unable to sign out. Please try again.';
+      Get.snackbar(
+        'Sign out failed',
+        errorMessage.value!,
+        snackPosition: SnackPosition.BOTTOM,
+      );
     } finally {
       isLoading.value = false;
+      _signOutPending = false;
     }
   }
 

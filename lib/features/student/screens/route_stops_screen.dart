@@ -93,9 +93,15 @@ class RouteStopsScreen extends GetView<StudentController> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Sequential Stops', style: AppTextStyles.titleMedium),
+                  Expanded(
+                    child: Text(
+                      'Sequential Stops',
+                      style: AppTextStyles.titleMedium,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
                   Text(
-                    'Direction: South Loop',
+                    'Direction: Multan Loop',
                     style: AppTextStyles.labelSmall.copyWith(
                       color: AppColors.textSecondary,
                     ),

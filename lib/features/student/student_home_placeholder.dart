@@ -26,7 +26,7 @@ class StudentHomePlaceholder extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.logout_rounded),
-            tooltip: 'Sign Out / Switch Demo',
+            tooltip: 'Sign Out',
             onPressed: authController.signOut,
           ),
         ],
@@ -102,8 +102,8 @@ class StudentHomePlaceholder extends StatelessWidget {
             const SizedBox(height: AppDimensions.spacingSm),
 
             AppListTile(
-              title: 'Blue Line Shuttle',
-              subtitle: 'Arriving at Student Union in 3 mins • 12 seats open',
+              title: 'BZU–Cantt Shuttle',
+              subtitle: 'Arriving at Gol Bagh in 3 mins • 12 seats open',
               leading: Container(
                 width: 36,
                 height: 36,
@@ -124,7 +124,7 @@ class StudentHomePlaceholder extends StatelessWidget {
             ),
             AppListTile(
               title: 'Gold Express Line',
-              subtitle: 'Arriving at Science Quad in 8 mins • On schedule',
+              subtitle: 'Arriving at Chungi No. 9 in 8 mins • On schedule',
               leading: Container(
                 width: 36,
                 height: 36,
@@ -144,7 +144,7 @@ class StudentHomePlaceholder extends StatelessWidget {
               ),
             ),
             AppListTile(
-              title: 'North Dorm Connector',
+              title: 'BZU Connector',
               subtitle: 'Delayed 6 mins due to campus construction',
               showDivider: false,
               leading: Container(
@@ -204,7 +204,7 @@ class StudentHomePlaceholder extends StatelessWidget {
             ),
             const SizedBox(height: AppDimensions.spacingSm),
             AppButton(
-              label: 'Sign Out & Return to Welcome',
+              label: 'Sign Out',
               variant: AppButtonVariant.text,
               onPressed: authController.signOut,
             ),

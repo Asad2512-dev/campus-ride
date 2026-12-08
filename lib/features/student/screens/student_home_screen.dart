@@ -170,7 +170,7 @@ class StudentHomeScreen extends GetView<StudentController> {
           const SizedBox(width: AppDimensions.spacingSm),
           Expanded(
             child: Text(
-              'Blue Line: Minor detour near Science Complex (+3m).',
+              'BZU–Cantt: Minor detour near Chungi No. 9 (+3m).',
               style: AppTextStyles.bodySmall.copyWith(
                 color: AppColors.warning,
                 fontWeight: FontWeight.w600,
@@ -239,7 +239,7 @@ class StudentHomeScreen extends GetView<StudentController> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              route?.name ?? 'Blue Line Shuttle',
+                              route?.name ?? 'BZU–Cantt Shuttle',
                               style: AppTextStyles.titleSmall.copyWith(
                                 fontWeight: FontWeight.w700,
                               ),
@@ -293,14 +293,14 @@ class StudentHomeScreen extends GetView<StudentController> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        currentStop?.name ?? 'University Library Plaza',
+                        currentStop?.name ?? 'Gulgasht Colony',
                         style: AppTextStyles.titleMedium,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        currentStop?.landmark ?? 'Central Clocktower Steps',
+                        currentStop?.landmark ?? 'Gulgasht Colony, Multan',
                         style: AppTextStyles.bodySmall.copyWith(fontSize: 12),
                       ),
                     ],

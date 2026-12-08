@@ -127,8 +127,8 @@ void main() {
       await tester.pumpWidget(const CampusRideApp());
       await tester.pump(const Duration(seconds: 3));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Guardian'));
-      await tester.tap(find.text('Guardian'));
+      await tester.ensureVisible(find.text('Parent'));
+      await tester.tap(find.text('Parent'));
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Continue as Demo Parent'));
       await tester.tap(find.text('Continue as Demo Parent'));
@@ -182,10 +182,13 @@ void main() {
       Get.back<void>();
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
-        find.text('Logout • Return to demo roles'),
+        find.text('Sign Out'),
         300,
       );
-      await tester.tap(find.text('Logout • Return to demo roles'));
+      await tester.tap(find.text('Sign Out'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sign out?'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('confirm-sign-out')));
       await tester.pump(const Duration(seconds: 2));
       await tester.pumpAndSettle();
       expect(find.text('Select Demo Role'), findsOneWidget);

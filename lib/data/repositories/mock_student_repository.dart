@@ -23,9 +23,9 @@ class MockStudentRepository implements StudentRepository {
     _notifications.addAll([
       const NotificationModel(
         id: 'notif_01',
-        title: 'Blue Line Construction Detour',
+        title: 'BZU–Cantt Construction Detour',
         message:
-            'Shuttle detouring via University Blvd due to utility work. Estimated delay +3 minutes.',
+            'Shuttle detouring via Bosan Road due to utility work. Estimated delay +3 minutes.',
         timestamp: '8 mins ago',
         category: NotificationCategory.delay,
         isRead: false,
@@ -33,9 +33,9 @@ class MockStudentRepository implements StudentRepository {
       ),
       const NotificationModel(
         id: 'notif_02',
-        title: 'Shuttle #04 Approaching Library Plaza',
+        title: 'Shuttle #04 Approaching Gulgasht Colony',
         message:
-            'Your assigned shuttle is 3 minutes away from University Library Plaza stop.',
+            'Your assigned shuttle is 3 minutes away from Gulgasht Colony stop.',
         timestamp: '15 mins ago',
         category: NotificationCategory.arrival,
         isRead: false,
@@ -54,7 +54,7 @@ class MockStudentRepository implements StudentRepository {
         id: 'notif_04',
         title: 'Weekend Maintenance Advisory',
         message:
-            'Fleet inspection scheduled this Saturday 6 AM - 9 AM. Gold Line will handle all cross-campus transfers.',
+            'Fleet inspection scheduled this Saturday 6 AM - 9 AM. Multan Airport will handle Multan transfers.',
         timestamp: 'Yesterday',
         category: NotificationCategory.announcement,
         isRead: true,
@@ -64,24 +64,24 @@ class MockStudentRepository implements StudentRepository {
     _trips.addAll([
       const TripModel(
         id: 'trp_01',
-        routeName: 'Blue Line Shuttle',
+        routeName: 'BZU–Cantt Shuttle',
         busNumber: 'Bus #04',
-        pickupStop: 'University Library Plaza',
-        destinationStop: 'Student Union Hub',
+        pickupStop: 'Gulgasht Colony',
+        destinationStop: 'Gol Bagh',
         scheduledDeparture: '08:33 AM',
         estimatedOrActualTime: 'Arriving in 3 min (08:33 AM)',
         state: TripState.active,
         date: 'Today, Oct 24',
         driverName: 'Marcus Vance',
-        platformOrBay: 'Clocktower Bay',
+        platformOrBay: 'Gulgasht stop',
         etaMinutes: 3,
       ),
       const TripModel(
         id: 'trp_02',
-        routeName: 'Blue Line Shuttle',
+        routeName: 'BZU–Cantt Shuttle',
         busNumber: 'Bus #04',
-        pickupStop: 'Student Union Hub',
-        destinationStop: 'North Residential Quad',
+        pickupStop: 'Gol Bagh',
+        destinationStop: 'BZU Main Gate',
         scheduledDeparture: '04:45 PM',
         estimatedOrActualTime: 'Scheduled • On Time',
         state: TripState.upcoming,
@@ -92,16 +92,16 @@ class MockStudentRepository implements StudentRepository {
       ),
       const TripModel(
         id: 'trp_03',
-        routeName: 'Blue Line Shuttle',
+        routeName: 'BZU–Cantt Shuttle',
         busNumber: 'Bus #04',
-        pickupStop: 'North Residential Quad',
-        destinationStop: 'Engineering & Tech Hall',
+        pickupStop: 'BZU Main Gate',
+        destinationStop: 'Bosan Road',
         scheduledDeparture: '08:24 AM',
         estimatedOrActualTime: 'Completed at 08:29 AM',
         state: TripState.completed,
         date: 'Today, Oct 24',
         driverName: 'Marcus Vance',
-        platformOrBay: 'Dorm Tower Bay',
+        platformOrBay: 'BZU Main Gate, Multan',
         etaMinutes: 0,
       ),
     ]);
@@ -110,7 +110,7 @@ class MockStudentRepository implements StudentRepository {
       const ComplaintModel(
         id: 'CMP-2026-104',
         category: 'Punctuality / Delay',
-        subject: 'Morning bottleneck at North Quad',
+        subject: 'Morning bottleneck at BZU',
         description:
             'The 8:15 AM bus arrived 9 minutes late causing several students to miss first period lectures.',
         submittedAt: 'Oct 22, 2026',
@@ -124,7 +124,7 @@ class MockStudentRepository implements StudentRepository {
         category: 'Vehicle Maintenance',
         subject: 'Rear door sensor slow to open',
         description:
-            'Rear exit door on vehicle #04 took repeated button presses to disengage at Engineering Hall.',
+            'Rear exit door on vehicle #04 took repeated button presses to disengage at Bosan Road.',
         submittedAt: 'Oct 23, 2026',
         status: ComplaintStatus.inReview,
         busNumber: 'Bus #04',

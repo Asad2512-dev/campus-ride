@@ -1,11 +1,11 @@
 {
-    "name": "campusride",
-    "short_name": "campusride",
+    "name": "CampusRide",
+    "short_name": "CampusRide",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F5F8F6",
+    "theme_color": "#063D32",
+    "description": "CampusRide \u2014 Multan campus shuttle tracking",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

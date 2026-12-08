@@ -22,7 +22,7 @@ class DriverHomeScreen extends GetView<DriverController> {
         actions: [
           IconButton(
             icon: const Icon(Icons.logout_rounded),
-            tooltip: 'Sign Out / Switch Role',
+            tooltip: 'Sign Out',
             onPressed: controller.signOut,
           ),
         ],
@@ -151,7 +151,7 @@ class DriverHomeScreen extends GetView<DriverController> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Senior Fleet Operator • Blue Line Shuttle',
+                  'Senior Fleet Operator • BZU–Cantt Shuttle',
                   style: AppTextStyles.bodySmall.copyWith(
                     color: AppColors.textSecondary,
                   ),
@@ -308,7 +308,7 @@ class DriverHomeScreen extends GetView<DriverController> {
                   flex: 5,
                   child: _SummaryMetric(
                     label: 'Assigned Route',
-                    value: route?.name ?? 'Blue Line Shuttle',
+                    value: route?.name ?? 'BZU–Cantt Shuttle',
                   ),
                 ),
                 const SizedBox(width: AppDimensions.spacingSm),
@@ -384,7 +384,7 @@ class DriverHomeScreen extends GetView<DriverController> {
             ),
             const SizedBox(height: 2),
             Text(
-              'Route: North Quad ⇄ South Campus Terminal • 7 stops',
+              'Route: BZU ⇄ Multan Cantt • 7 stops',
               style: AppTextStyles.bodySmall.copyWith(fontSize: 11),
             ),
           ],
@@ -399,9 +399,9 @@ class DriverHomeScreen extends GetView<DriverController> {
         _NoticeTile(
           icon: Icons.warning_amber_rounded,
           color: AppColors.warning,
-          title: 'University Blvd Lane Restriction',
+          title: 'Bosan Road Lane Restriction',
           message:
-              'Right transit lane blocked for utility trenching. Maintain 15 km/h near Science Quad.',
+              'Right transit lane blocked for utility trenching. Maintain 15 km/h near Chungi No. 9.',
         ),
         const SizedBox(height: AppDimensions.spacingSm),
         _NoticeTile(
@@ -409,7 +409,7 @@ class DriverHomeScreen extends GetView<DriverController> {
           color: AppColors.primaryGreen,
           title: 'Pedestrian Priority Crossing',
           message:
-              'Full stop required at Central Library Plaza crosswalk between classes.',
+              'Full stop required at Gulgasht Colony crosswalk between classes.',
         ),
       ],
     );

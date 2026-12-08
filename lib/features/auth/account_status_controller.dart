@@ -24,7 +24,7 @@ class AccountStatusController extends GetxController {
     activeStatus.value = status;
   }
 
-  /// Interactive prototype capability to simulate instant admin approval
+  /// Interactive capability to simulate instant admin approval
   Future<void> simulateApproval() async {
     // Switch to active student demo
     await authController.signInWithDemoRole(

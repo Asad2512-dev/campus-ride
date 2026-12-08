@@ -25,8 +25,8 @@ class DemoTransportStore {
       student: MockAuthRepository.studentDemo,
       relationship: 'Guardian',
       busId: 'bus_04',
-      pickup: 'North Residential Quad',
-      dropoff: 'South Campus Loop Terminal',
+      pickup: 'BZU Main Gate',
+      dropoff: 'Multan Cantt Railway Station',
     ),
     ParentStudent(
       parentId: 'usr_parent_01',
@@ -40,8 +40,8 @@ class DemoTransportStore {
       ),
       relationship: 'Guardian',
       busId: 'bus_04',
-      pickup: 'Engineering & Tech Hall',
-      dropoff: 'Science & Medical Complex',
+      pickup: 'Bosan Road',
+      dropoff: 'Chungi No. 9',
     ),
   ];
 

@@ -26,7 +26,7 @@ class AdminDashboardScreen extends GetView<AdminController> {
           ),
           IconButton(
             icon: const Icon(Icons.logout_rounded),
-            tooltip: 'Sign Out / Switch Demo',
+            tooltip: 'Sign Out',
             onPressed: controller.signOut,
           ),
         ],
@@ -190,7 +190,7 @@ class AdminDashboardScreen extends GetView<AdminController> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Utility trenching on University Blvd near Science Quad. Shuttle speed capped at 15 km/h.',
+                  'Utility trenching on Bosan Road near Chungi No. 9. Shuttle speed capped at 15 km/h.',
                   style: AppTextStyles.bodySmall.copyWith(
                     color: AppColors.textPrimary,
                     fontSize: 12,

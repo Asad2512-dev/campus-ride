@@ -25,7 +25,7 @@ class DriverHomePlaceholder extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.logout_rounded),
-            tooltip: 'Sign Out / Switch Demo',
+            tooltip: 'Sign Out',
             onPressed: authController.signOut,
           ),
         ],
@@ -101,8 +101,8 @@ class DriverHomePlaceholder extends StatelessWidget {
             const SizedBox(height: AppDimensions.spacingSm),
 
             AppListTile(
-              title: 'Shuttle #04 (Blue Line)',
-              subtitle: 'Active Route: North Quad ⇄ South Campus Dorms',
+              title: 'Shuttle #04 (BZU–Cantt)',
+              subtitle: 'Active Route: BZU ⇄ Gulgasht Colony',
               leading: const Icon(
                 Icons.directions_bus_rounded,
                 color: AppColors.primaryGreen,
@@ -129,7 +129,7 @@ class DriverHomePlaceholder extends StatelessWidget {
             ),
             AppListTile(
               title: 'Next Scheduled Stop',
-              subtitle: 'Science Complex Bus Bay • ETA: 4 mins',
+              subtitle: 'Chungi No. 9, Multan • ETA: 4 mins',
               showDivider: false,
               leading: const Icon(
                 Icons.pin_drop_outlined,
@@ -178,7 +178,7 @@ class DriverHomePlaceholder extends StatelessWidget {
             ),
             const SizedBox(height: AppDimensions.spacingSm),
             AppButton(
-              label: 'Sign Out & Return to Welcome',
+              label: 'Sign Out',
               variant: AppButtonVariant.text,
               onPressed: authController.signOut,
             ),

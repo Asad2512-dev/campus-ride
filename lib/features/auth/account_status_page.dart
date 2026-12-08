@@ -1,3 +1,4 @@
+import 'package:campusride/core/widgets/campusride_brand.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:campusride/core/constants/app_colors.dart';
@@ -34,9 +35,11 @@ class AccountStatusPage extends GetView<AccountStatusController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Interactive prototype status selector
+              const Center(child: CampusRideBrand(size: 56)),
+              const SizedBox(height: AppDimensions.spacingXl),
+              // Interactive status selector
               Text(
-                'Prototype State Preview',
+                'Account Status Preview',
                 style: AppTextStyles.labelSmall.copyWith(
                   fontWeight: FontWeight.w600,
                   color: AppColors.textSecondary,
@@ -240,7 +243,7 @@ class _PendingApprovalView extends StatelessWidget {
         ),
         const SizedBox(height: AppDimensions.spacingMd),
         AppButton(
-          label: 'Switch Demo Account / Sign Out',
+          label: 'Sign Out',
           variant: AppButtonVariant.outlined,
           onPressed: onSignOut,
         ),
@@ -352,7 +355,7 @@ class _DisabledAccountView extends StatelessWidget {
                   ),
                   const SizedBox(width: AppDimensions.spacingSm),
                   Text(
-                    'Transit Services, Room 104 Student Union',
+                    'Transit Services, Bosan Road, Multan',
                     style: AppTextStyles.bodySmall,
                   ),
                 ],

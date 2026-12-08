@@ -222,7 +222,7 @@ class _AdminRouteStopsPageState extends State<AdminRouteStopsPage> {
             const SizedBox(height: AppDimensions.spacingSm),
             AppTextField(
               label: 'Stop Name',
-              hint: 'e.g., East Quad Library Bay',
+              hint: 'e.g., Gulgasht Colony, Multan',
               controller: _nameController,
               prefixIcon: Icons.place_outlined,
               validator: (v) =>
@@ -243,7 +243,7 @@ class _AdminRouteStopsPageState extends State<AdminRouteStopsPage> {
                 Expanded(
                   child: AppTextField(
                     label: 'Landmark Shelter',
-                    hint: 'Near Clocktower',
+                    hint: 'Near Gol Bagh, Multan',
                     controller: _landmarkController,
                     prefixIcon: Icons.apartment_rounded,
                   ),

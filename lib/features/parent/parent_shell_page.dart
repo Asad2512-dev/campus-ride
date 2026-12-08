@@ -362,10 +362,8 @@ class ParentShellPage extends GetView<ParentController> {
           height: 260,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(20),
-            child: InteractiveViewer(
+            child: KeyedSubtree(
               key: ValueKey(controller.recenter.value),
-              minScale: 1,
-              maxScale: 3,
               child: CampusMapCanvas(
                 progress: trip.progressRatio,
                 stopNames: stops.map((s) => s.name).toList(),
@@ -606,7 +604,7 @@ class ParentShellPage extends GetView<ParentController> {
       ),
       const SizedBox(height: 12),
       AppButton(
-        label: 'Logout • Return to demo roles',
+        label: 'Sign Out',
         variant: AppButtonVariant.outlined,
         onPressed: controller.auth.signOut,
       ),

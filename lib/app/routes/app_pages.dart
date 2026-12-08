@@ -21,8 +21,6 @@ import 'package:campusride/features/auth/account_status_controller.dart';
 import 'package:campusride/features/auth/account_status_page.dart';
 import 'package:campusride/features/auth/forgot_password_controller.dart';
 import 'package:campusride/features/auth/forgot_password_page.dart';
-import 'package:campusride/features/auth/login_controller.dart';
-import 'package:campusride/features/auth/login_page.dart';
 import 'package:campusride/features/driver/driver_binding.dart';
 import 'package:campusride/features/driver/driver_shell_page.dart';
 import 'package:campusride/features/driver/screens/driver_assigned_route_screen.dart';
@@ -69,10 +67,8 @@ abstract final class AppPages {
     ),
     GetPage(
       name: AppRoutes.signIn,
-      page: () => const LoginPage(),
-      binding: BindingsBuilder(() {
-        Get.lazyPut<LoginController>(() => LoginController());
-      }),
+      page: () => const WelcomePage(),
+      binding: WelcomeBinding(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
@@ -254,7 +250,7 @@ abstract final class AppPages {
   ];
 }
 
-/// Navigation protection for this mock-auth prototype. Production requires server authorization.
+/// Navigation protection for mock authentication. Production requires server authorization.
 class RoleGuard extends GetMiddleware {
   RoleGuard(this.role);
   final UserRole role;

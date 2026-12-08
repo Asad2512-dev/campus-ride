@@ -1,3 +1,4 @@
+import 'package:campusride/core/widgets/campusride_brand.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:campusride/core/constants/app_colors.dart';
@@ -32,44 +33,7 @@ class SplashPage extends GetView<SplashController> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Branded shuttle emblem
-                Container(
-                  width: 96,
-                  height: 96,
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryGreen,
-                    borderRadius: BorderRadius.circular(24),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.18),
-                        blurRadius: 18,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
-                  ),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Positioned(
-                        top: 10,
-                        right: 12,
-                        child: Container(
-                          width: 8,
-                          height: 8,
-                          decoration: const BoxDecoration(
-                            color: AppColors.softMint,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                      ),
-                      const Icon(
-                        Icons.directions_bus_rounded,
-                        size: 52,
-                        color: AppColors.textOnPrimary,
-                      ),
-                    ],
-                  ),
-                ),
+                const CampusRideBrand(size: 112, showName: false, onDark: true),
                 const SizedBox(height: AppDimensions.spacingXxl),
                 Text(
                   AppStrings.appName,

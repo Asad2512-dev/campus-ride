@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:campusride/app/routes/app_routes.dart';
 import 'package:campusride/core/constants/app_colors.dart';
 import 'package:campusride/core/constants/app_dimensions.dart';
 import 'package:campusride/core/theme/app_text_styles.dart';
@@ -80,19 +79,8 @@ class _StudentProfileScreenState extends State<StudentProfileScreen> {
             _buildSettingsList(),
 
             const SizedBox(height: AppDimensions.spacingXl),
-            const Divider(color: AppColors.divider),
-            const SizedBox(height: AppDimensions.spacingLg),
-
-            // Prototype Navigation Utilities
             AppButton(
-              label: 'Explore Shared Design Tokens',
-              variant: AppButtonVariant.outlined,
-              icon: Icons.palette_outlined,
-              onPressed: () => Get.toNamed(AppRoutes.navigationTest),
-            ),
-            const SizedBox(height: AppDimensions.spacingMd),
-            AppButton(
-              label: 'Sign Out / Switch Demo Role',
+              label: 'Sign Out',
               variant: AppButtonVariant.destructive,
               icon: Icons.logout_rounded,
               onPressed: controller.signOut,
@@ -186,7 +174,7 @@ class _StudentProfileScreenState extends State<StudentProfileScreen> {
             ),
             AppListTile(
               title: 'Assigned Shuttle Route',
-              subtitle: route?.name ?? 'Blue Line Shuttle (Line BL-01)',
+              subtitle: route?.name ?? 'BZU–Cantt Shuttle (Line BL-01)',
               leading: const Icon(
                 Icons.alt_route_rounded,
                 color: AppColors.primaryGreen,
@@ -194,7 +182,7 @@ class _StudentProfileScreenState extends State<StudentProfileScreen> {
             ),
             AppListTile(
               title: 'Default Stop',
-              subtitle: 'University Library Plaza (Clocktower Bay)',
+              subtitle: 'Gulgasht Colony (Gulgasht stop)',
               leading: const Icon(
                 Icons.pin_drop_outlined,
                 color: AppColors.primaryGreen,

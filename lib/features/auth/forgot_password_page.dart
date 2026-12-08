@@ -1,3 +1,4 @@
+import 'package:campusride/core/widgets/campusride_brand.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:campusride/core/constants/app_colors.dart';
@@ -30,16 +31,23 @@ class ForgotPasswordPage extends GetView<ForgotPasswordController> {
             horizontal: AppDimensions.pagePaddingH,
             vertical: AppDimensions.spacingLg,
           ),
-          child: Obx(() {
-            if (controller.isSubmitted.value) {
-              return _SuccessView(
-                email: controller.sentEmail.value,
-                onBackToSignIn: controller.backToSignIn,
-                onSendAnother: controller.resetAndRetry,
-              );
-            }
-            return _RequestForm(controller: controller);
-          }),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const CampusRideBrand(size: 64),
+              const SizedBox(height: AppDimensions.spacingXxl),
+              Obx(() {
+                if (controller.isSubmitted.value) {
+                  return _SuccessView(
+                    email: controller.sentEmail.value,
+                    onBackToSignIn: controller.backToSignIn,
+                    onSendAnother: controller.resetAndRetry,
+                  );
+                }
+                return _RequestForm(controller: controller);
+              }),
+            ],
+          ),
         ),
       ),
     );
@@ -242,7 +250,7 @@ class _SuccessView extends StatelessWidget {
         ),
         const SizedBox(height: AppDimensions.spacingSm),
         Text(
-          'In this prototype simulation, password recovery instructions were generated for:',
+          'Password recovery instructions were generated for:',
           style: AppTextStyles.bodyMedium.copyWith(
             color: AppColors.textSecondary,
           ),

@@ -25,7 +25,7 @@ class AdminHomePlaceholder extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.logout_rounded),
-            tooltip: 'Sign Out / Switch Demo',
+            tooltip: 'Sign Out',
             onPressed: authController.signOut,
           ),
         ],
@@ -117,7 +117,7 @@ class AdminHomePlaceholder extends StatelessWidget {
             ),
             AppListTile(
               title: 'Operating Lines',
-              subtitle: 'Blue, Gold, Express, Dorm Loop, Science Shuttle',
+              subtitle: 'BZU–Cantt, Multan Airport, Old Multan',
               leading: const Icon(
                 Icons.alt_route_rounded,
                 color: AppColors.forestGreen,
@@ -181,7 +181,7 @@ class AdminHomePlaceholder extends StatelessWidget {
             ),
             const SizedBox(height: AppDimensions.spacingSm),
             AppButton(
-              label: 'Sign Out & Return to Welcome',
+              label: 'Sign Out',
               variant: AppButtonVariant.text,
               onPressed: authController.signOut,
             ),

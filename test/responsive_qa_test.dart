@@ -46,10 +46,10 @@ void main() {
         await tester.pump(const Duration(seconds: 3));
         await tester.pumpAndSettle();
 
-        expect(find.text('Campus Transit'), findsOneWidget);
-        expect(find.text('Passenger'), findsOneWidget);
-        expect(find.text('Operator'), findsOneWidget);
-        expect(find.text('Dispatcher'), findsOneWidget);
+        expect(find.text('Campus Transit'), findsNothing);
+        expect(find.text('Student'), findsOneWidget);
+        expect(find.text('Driver'), findsOneWidget);
+        expect(find.text('Admin'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
 
@@ -91,7 +91,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Select Driver
-        final opCard = find.text('Operator');
+        final opCard = find.text('Driver');
         await tester.ensureVisible(opCard);
         await tester.tap(opCard);
         await tester.pumpAndSettle();
@@ -120,7 +120,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Select Admin
-        final dispCard = find.text('Dispatcher');
+        final dispCard = find.text('Admin');
         await tester.ensureVisible(dispCard);
         await tester.tap(dispCard);
         await tester.pumpAndSettle();

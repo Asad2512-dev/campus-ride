@@ -115,7 +115,7 @@ class _AdminRouteFormPageState extends State<AdminRouteFormPage> {
                         flex: 2,
                         child: AppTextField(
                           label: 'Route Name',
-                          hint: 'e.g., Blue Line Shuttle',
+                          hint: 'e.g., BZU–Cantt Shuttle',
                           controller: _nameController,
                           prefixIcon: Icons.alt_route_rounded,
                           validator: (v) => (v == null || v.trim().length < 3)
@@ -191,7 +191,7 @@ class _AdminRouteFormPageState extends State<AdminRouteFormPage> {
                   AppTextField(
                     label: 'Route Description & Service Area',
                     hint:
-                        'Primary trunk line connecting north residence halls to transit terminal...',
+                        'Shuttle connecting BZU, Gulgasht Colony and Multan Cantt...',
                     controller: _descController,
                     maxLines: 3,
                   ),

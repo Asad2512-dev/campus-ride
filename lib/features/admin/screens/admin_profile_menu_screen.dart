@@ -107,9 +107,9 @@ class AdminProfileMenuScreen extends GetView<AdminController> {
 
               const SizedBox(height: AppDimensions.spacingXl),
 
-              // Sign Out / Switch Role Button
+              // Sign Out Button
               AppButton(
-                label: 'Sign Out / Switch Demo Role',
+                label: 'Sign Out',
                 icon: Icons.logout_rounded,
                 variant: AppButtonVariant.outlined,
                 size: AppButtonSize.large,
@@ -149,12 +149,6 @@ class AdminProfileMenuScreen extends GetView<AdminController> {
             icon: Icons.security_rounded,
             title: 'Access Boundary Protocol',
             value: 'Strict Role-Based Guard',
-          ),
-          const Divider(height: 1, color: AppColors.divider),
-          _buildSettingRow(
-            icon: Icons.info_outline_rounded,
-            title: 'Prototype Version',
-            value: 'v1.4.0 Phase 5 Build',
           ),
         ],
       ),

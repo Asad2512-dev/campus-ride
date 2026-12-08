@@ -19,10 +19,6 @@ class WelcomeController extends GetxController {
     );
   }
 
-  void goToSignIn() {
-    Get.toNamed(AppRoutes.signIn);
-  }
-
   void goToAccountStatus() {
     Get.toNamed(AppRoutes.accountStatus);
   }

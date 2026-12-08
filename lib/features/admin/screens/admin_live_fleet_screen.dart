@@ -1,3 +1,5 @@
+import 'package:campusride/data/demo/multan_locations.dart';
+import 'package:campusride/core/widgets/campus_map_canvas.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:campusride/core/constants/app_colors.dart';
@@ -74,7 +76,7 @@ class _AdminLiveFleetScreenState extends State<AdminLiveFleetScreen> {
 
               // Map-like Mock Fleet Visualization
               if (_filter != _FleetViewFilter.issues) ...[
-                _buildFleetMapCanvas(controller.activeBusesCount),
+                _buildFleetMapCanvas(displayedBuses),
                 const SizedBox(height: AppDimensions.spacingLg),
               ],
 
@@ -195,7 +197,10 @@ class _AdminLiveFleetScreenState extends State<AdminLiveFleetScreen> {
     );
   }
 
-  Widget _buildFleetMapCanvas(int activeBuses) {
+  Widget _buildFleetMapCanvas(List<BusModel> buses) {
+    final activeBuses = buses
+        .where((b) => b.status == BusStatus.onRoute)
+        .length;
     return Container(
       height: 220,
       clipBehavior: Clip.antiAlias,
@@ -206,7 +211,24 @@ class _AdminLiveFleetScreenState extends State<AdminLiveFleetScreen> {
       ),
       child: Stack(
         children: [
-          Positioned.fill(child: CustomPaint(painter: _FleetMapPainter())),
+          Positioned.fill(
+            child: CampusMapCanvas(
+              stopNames: MultanLocations.stops.keys.toList(),
+              showRoute: false,
+              fleetPositions: {
+                for (final bus in buses)
+                  if (MultanLocations.stops.keys.any(
+                    (name) => bus.currentLocationDescription.startsWith(name),
+                  ))
+                    bus.busNumber:
+                        MultanLocations.stops[MultanLocations.stops.keys
+                            .firstWhere(
+                              (name) => bus.currentLocationDescription
+                                  .startsWith(name),
+                            )]!,
+              },
+            ),
+          ),
 
           // Overlay pill: Active buses
           Positioned(
@@ -245,7 +267,7 @@ class _AdminLiveFleetScreenState extends State<AdminLiveFleetScreen> {
 
           // Overlay pill: Coverage
           Positioned(
-            bottom: 10,
+            bottom: 40,
             right: 10,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -255,7 +277,7 @@ class _AdminLiveFleetScreenState extends State<AdminLiveFleetScreen> {
                 border: Border.all(color: AppColors.border),
               ),
               child: Text(
-                'Campus Perimeter • 3 Lines Active',
+                'Multan • 3 Lines Active',
                 style: AppTextStyles.labelSmall.copyWith(
                   fontSize: 10,
                   color: AppColors.textSecondary,
@@ -442,80 +464,4 @@ class _AdminLiveFleetScreenState extends State<AdminLiveFleetScreen> {
       ),
     );
   }
-}
-
-class _FleetMapPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    // 1. Grid
-    final gridPaint = Paint()
-      ..color = Colors.black.withValues(alpha: 0.04)
-      ..strokeWidth = 1;
-
-    for (double x = 0; x < size.width; x += 32) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), gridPaint);
-    }
-    for (double y = 0; y < size.height; y += 32) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
-    }
-
-    // 2. Route paths
-    final roadPaint = Paint()
-      ..color = Colors.white
-      ..strokeWidth = 12
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    final blueLinePath = Path()
-      ..moveTo(size.width * 0.1, size.height * 0.75)
-      ..lineTo(size.width * 0.35, size.height * 0.4)
-      ..lineTo(size.width * 0.7, size.height * 0.45)
-      ..lineTo(size.width * 0.9, size.height * 0.2);
-
-    final goldLinePath = Path()
-      ..moveTo(size.width * 0.15, size.height * 0.2)
-      ..lineTo(size.width * 0.5, size.height * 0.3)
-      ..lineTo(size.width * 0.8, size.height * 0.8);
-
-    canvas.drawPath(blueLinePath, roadPaint);
-    canvas.drawPath(goldLinePath, roadPaint);
-
-    final blueTransitPaint = Paint()
-      ..color = AppColors.primaryGreen
-      ..strokeWidth = 5
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    final goldTransitPaint = Paint()
-      ..color = AppColors.warning
-      ..strokeWidth = 5
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    canvas.drawPath(blueLinePath, blueTransitPaint);
-    canvas.drawPath(goldLinePath, goldTransitPaint);
-
-    // 3. Bus #04 marker on Blue Line
-    final bus04Offset = Offset(size.width * 0.35, size.height * 0.4);
-    canvas.drawCircle(
-      bus04Offset,
-      18,
-      Paint()..color = AppColors.primaryGreen.withValues(alpha: 0.25),
-    );
-    canvas.drawCircle(bus04Offset, 10, Paint()..color = AppColors.forestGreen);
-    canvas.drawCircle(bus04Offset, 3, Paint()..color = Colors.white);
-
-    // 4. Bus #08 marker on Gold Line
-    final bus08Offset = Offset(size.width * 0.5, size.height * 0.3);
-    canvas.drawCircle(
-      bus08Offset,
-      18,
-      Paint()..color = AppColors.warning.withValues(alpha: 0.25),
-    );
-    canvas.drawCircle(bus08Offset, 10, Paint()..color = AppColors.warning);
-    canvas.drawCircle(bus08Offset, 3, Paint()..color = Colors.white);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

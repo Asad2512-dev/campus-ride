@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:campusride/app/routes/app_routes.dart';
-import 'package:campusride/data/models/user_model.dart';
 import 'package:campusride/features/auth/auth_controller.dart';
 
 /// Controller handling Login form state, input validation, and quick demo credentials.
 class LoginController extends GetxController {
   final AuthController authController = Get.find<AuthController>();
 
-  final formKey = GlobalKey<FormState>();
   late final TextEditingController emailController;
   late final TextEditingController passwordController;
   late final FocusNode emailFocus;
@@ -16,7 +14,6 @@ class LoginController extends GetxController {
 
   final RxnString emailError = RxnString();
   final RxnString passwordError = RxnString();
-  final Rxn<UserModel> activePreset = Rxn<UserModel>();
 
   @override
   void onInit() {
@@ -25,9 +22,6 @@ class LoginController extends GetxController {
     passwordController = TextEditingController();
     emailFocus = FocusNode();
     passwordFocus = FocusNode();
-
-    // Default pre-fill with active demo student for frictionless evaluation
-    quickFill(authController.demoUsers.first);
   }
 
   @override
@@ -37,15 +31,6 @@ class LoginController extends GetxController {
     emailFocus.dispose();
     passwordFocus.dispose();
     super.onClose();
-  }
-
-  void quickFill(UserModel user) {
-    activePreset.value = user;
-    emailController.text = user.email;
-    passwordController.text = 'campus2026';
-    emailError.value = null;
-    passwordError.value = null;
-    authController.clearError();
   }
 
   bool _validateInputs() {

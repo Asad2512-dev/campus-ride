@@ -300,7 +300,7 @@ class AdminController extends GetxController {
           driverName: driverName,
           status: status,
           lastUpdatedTime: 'Just now',
-          currentLocationDescription: 'Transit Depot Bay',
+          currentLocationDescription: 'Multan Transport Depot',
           modelYear: modelYear,
           isAirConditioned: isAirConditioned,
           isWheelchairAccessible: isWheelchairAccessible,

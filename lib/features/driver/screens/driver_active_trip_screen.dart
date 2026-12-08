@@ -1,3 +1,4 @@
+import 'package:campusride/core/widgets/campus_map_canvas.dart';
 import 'package:campusride/features/driver/screens/driver_attendance_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -59,7 +60,7 @@ class DriverActiveTripScreen extends GetView<DriverController> {
               vertical: AppDimensions.spacingMd,
             ),
             children: [
-              // 1. Prototype Simulation Notice
+              // 1. Simulation Notice
               _buildSimulatedGpsNotice(),
 
               const SizedBox(height: AppDimensions.spacingMd),
@@ -112,7 +113,7 @@ class DriverActiveTripScreen extends GetView<DriverController> {
     );
   }
 
-  /// Explicit notice explaining simulated GPS in this prototype
+  /// Explicit notice explaining simulated GPS
   Widget _buildSimulatedGpsNotice() {
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -320,12 +321,16 @@ class DriverActiveTripScreen extends GetView<DriverController> {
         children: [
           // Simulated campus terrain and route custom painter
           Positioned.fill(
-            child: CustomPaint(
-              painter: _DriverMapCanvas(
-                currentStopIndex: trip.currentStopIndex,
-                totalStops: trip.totalStops,
-                isActive: trip.isActive,
-              ),
+            child: CampusMapCanvas(
+              progress: trip.totalStops < 2
+                  ? 0
+                  : trip.currentStopIndex / (trip.totalStops - 1),
+              busLabel: trip.busNumber,
+              stopNames:
+                  controller.assignedRoute.value?.stops
+                      .map((s) => s.name)
+                      .toList() ??
+                  const [],
             ),
           ),
 
@@ -353,8 +358,8 @@ class DriverActiveTripScreen extends GetView<DriverController> {
                   const SizedBox(width: 4),
                   Text(
                     trip.isActive
-                        ? 'Simulated: 37.4275° N, 122.1697° W'
-                        : 'Simulated Depot Coordinates',
+                        ? 'Multan • Demo bus location'
+                        : 'Multan • Demo depot location',
                     style: AppTextStyles.labelSmall.copyWith(
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
@@ -747,118 +752,5 @@ class DriverActiveTripScreen extends GetView<DriverController> {
         );
       }),
     );
-  }
-}
-
-/// Simulated Campus Map Painter for Driver Active Trip
-class _DriverMapCanvas extends CustomPainter {
-  const _DriverMapCanvas({
-    required this.currentStopIndex,
-    required this.totalStops,
-    required this.isActive,
-  });
-
-  final int currentStopIndex;
-  final int totalStops;
-  final bool isActive;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // 1. Terrain Grid
-    final gridPaint = Paint()
-      ..color = Colors.black.withValues(alpha: 0.04)
-      ..strokeWidth = 1;
-
-    for (double x = 0; x < size.width; x += 30) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), gridPaint);
-    }
-    for (double y = 0; y < size.height; y += 30) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
-    }
-
-    // 2. Road geometry path
-    final roadPaint = Paint()
-      ..color = Colors.white
-      ..strokeWidth = 14
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    final routePath = Path()
-      ..moveTo(size.width * 0.12, size.height * 0.75)
-      ..lineTo(size.width * 0.28, size.height * 0.45)
-      ..lineTo(size.width * 0.58, size.height * 0.50)
-      ..lineTo(size.width * 0.85, size.height * 0.25);
-
-    canvas.drawPath(routePath, roadPaint);
-
-    // 3. Transit Route Accent Line
-    final transitLinePaint = Paint()
-      ..color = AppColors.primaryGreen.withValues(alpha: 0.85)
-      ..strokeWidth = 6
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    canvas.drawPath(routePath, transitLinePaint);
-
-    // 4. Draw Waypoints / Stops
-    final stopPoints = [
-      Offset(size.width * 0.12, size.height * 0.75),
-      Offset(size.width * 0.28, size.height * 0.45),
-      Offset(size.width * 0.58, size.height * 0.50),
-      Offset(size.width * 0.85, size.height * 0.25),
-    ];
-
-    for (int i = 0; i < stopPoints.length; i++) {
-      final isCompleted = i < currentStopIndex;
-      final isCurrent = i == currentStopIndex;
-
-      final nodePaint = Paint()
-        ..color = isCurrent
-            ? AppColors.primaryGreen
-            : isCompleted
-            ? AppColors.forestGreen
-            : Colors.white;
-
-      final borderPaint = Paint()
-        ..color = isCurrent
-            ? AppColors.forestGreen
-            : isCompleted
-            ? AppColors.forestGreen
-            : AppColors.border
-        ..strokeWidth = 2
-        ..style = PaintingStyle.stroke;
-
-      canvas.drawCircle(stopPoints[i], 7, nodePaint);
-      canvas.drawCircle(stopPoints[i], 7, borderPaint);
-    }
-
-    // 5. Draw Bus Marker along the route
-    final busPositionIndex = currentStopIndex.clamp(0, stopPoints.length - 1);
-    final busOffset = stopPoints[busPositionIndex];
-
-    // Bus halo pulse if active
-    if (isActive) {
-      final pulsePaint = Paint()
-        ..color = AppColors.primaryGreen.withValues(alpha: 0.25)
-        ..style = PaintingStyle.fill;
-      canvas.drawCircle(busOffset, 20, pulsePaint);
-    }
-
-    final busBgPaint = Paint()
-      ..color = AppColors.forestGreen
-      ..style = PaintingStyle.fill;
-    canvas.drawCircle(busOffset, 12, busBgPaint);
-
-    // Mini center core
-    final corePaint = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.fill;
-    canvas.drawCircle(busOffset, 4, corePaint);
-  }
-
-  @override
-  bool shouldRepaint(covariant _DriverMapCanvas oldDelegate) {
-    return oldDelegate.currentStopIndex != currentStopIndex ||
-        oldDelegate.isActive != isActive;
   }
 }
